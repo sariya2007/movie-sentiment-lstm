@@ -1,46 +1,42 @@
-# Movie Sentiment Analysis using LSTM
+# Movie Review Sentiment Analysis with LSTM
 
-This project trains a Long Short-Term Memory (LSTM) neural network to classify IMDB movie reviews as positive or negative.
+<p align="center">
+  <strong>Classifying movie reviews as positive or negative with a recurrent neural network.</strong>
+</p>
 
-## Dataset
-- IMDB movie review dataset provided by `tensorflow.keras.datasets`
-- Vocabulary limit: 10,000 words
-- Review sequence length: 200 tokens
-- Training and testing split: provided by the Keras IMDB dataset
+<p align="center">
+  ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+  ![TensorFlow](https://img.shields.io/badge/Deep%20Learning-TensorFlow-FF6F00?logo=tensorflow&logoColor=white)
+  ![Model](https://img.shields.io/badge/Model-LSTM-7C3AED)
+</p>
 
-## Model architecture
-1. Embedding layer (10,000 input dimensions, 64 output dimensions)
-2. LSTM layer (64 units)
-3. Dropout (0.5)
-4. Dense output layer with sigmoid activation
+## Overview
+This project explores binary sentiment classification on the IMDB movie-review dataset using an embedding layer and an LSTM network. The repository includes a training notebook, a saved Keras model and a word-index file.
 
-## Training
-- Optimizer: Adam
-- Loss: binary cross-entropy
-- Metric: accuracy
-- Epochs: 5
-- Batch size: 64
-- Validation split: 20%
+## Model workflow
+1. Load and prepare the IMDB review data.
+2. Convert reviews into padded integer sequences.
+3. Learn word representations with an embedding layer.
+4. Process sequences with an LSTM.
+5. Predict positive or negative sentiment.
 
-## Run in Google Colab
-1. Open the notebook `movie_sentiment_lstm.ipynb` in Google Colab.
-2. Run the cells from top to bottom.
-3. The notebook evaluates the model and plots accuracy and loss.
-4. The final cells save and download `movie_sentiment_lstm.keras` and `word_index.pkl`.
-
-## Files
-- `movie_sentiment_lstm.ipynb`: training notebook.
-- `movie_sentiment_lstm.keras`: trained Keras model (add after downloading from Colab).
-- `word_index.pkl`: IMDB word-index dictionary (add after downloading from Colab).
-
-## Requirements
-Install dependencies with:
-
+## Run
+The recommended environment is Google Colab or a Python environment compatible with the TensorFlow version in `requirements.txt`.
 ```bash
-pip install -r requirements.txt
+git clone https://github.com/sariya2007/movie-sentiment-lstm.git
+cd movie-sentiment-lstm
+python -m pip install -r requirements.txt
 ```
+Open the notebook in Jupyter or Google Colab and run the cells in order.
 
-TensorFlow version compatibility can depend on the Python version and operating system. Google Colab is the recommended environment for running this notebook.
+## Repository contents
+- `Untitled18.ipynb` — training and evaluation notebook
+- `movie_sentiment_lstm (1).keras` — saved model
+- `word_index (1).pkl` — word-index mapping
+- `requirements.txt` — dependencies
 
 ## Notes
-The notebook uses the built-in IMDB dataset loader. The model and word-index files are generated when the notebook is run; they are not required to train the model from scratch.
+Evaluation results should be taken from the notebook output; no accuracy score is claimed here. Only load pickle files from sources you trust.
+
+## Repository
+[View the project](https://github.com/sariya2007/movie-sentiment-lstm)
